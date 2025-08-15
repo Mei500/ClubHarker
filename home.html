@@ -1,0 +1,87 @@
+<!-- home.html: main landing page of this static site; uses contentcore.js -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="ClubHarker - Posts from Harker Clubs and Organizations">
+    <link rel="stylesheet" href="main.css">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <title>ClubHarker</title>
+</head>
+
+<body>
+    <header>
+        <nav id="navbar" aria-label="Main Navigation">
+            <a class="active" href="home.html">ClubHarker</a>
+            <a href="directory.html">Dir</a>
+            <a href="spotlight.html">Spot</a>
+            <!-- <a href="requests.html">Req</a> -->
+        </nav>
+    </header>
+
+    <!-- Logo and Site Info Section -->
+    <div class="center-div">
+        <table class="centered-table">
+            <tr>
+                <td><img src="logo.jpeg" alt="ClubHarker Logo" class="logo-image"></td>
+            </tr>
+            <tr>
+                <td><b><i>ClubHarker.com</i></b><br><b><small>Posts from Our Clubs & Orgs</small></b></td>
+            </tr>
+            <tr>
+                <td><small><small>Contact: hello@clubharker.com</small></small></td>
+            </tr>
+            <tr>
+                <td style="padding-bottom: 20px;"></td>
+            </tr>
+        </table>
+    </div>
+    
+    <!-- Page Navigation Controls -->
+    <div class="center-div">
+        <table class="centered-table">
+            <tr>
+                <td>
+                <label id="pageLabelTop" aria-live="polite"></label>
+                </td>
+            </tr>
+            <tr>
+                <td class="text-muted">
+                <small><small>Posts refreshed quarterly; project in sustaining mode.</small></small>
+                </td>
+            </tr>
+        </table>    
+    </div>
+    
+    <!-- Main Content Area -->
+    <main class="center-div">
+        <div id="content" aria-live="polite">
+        </div>
+    </main>
+    
+    <!-- Pagination Controls -->
+    <div class="center-div">
+        <button id="prevBtn" onclick="prevPage()" aria-label="Previous page">Prev</button>
+        <label id="pageLabelBottom" style="margin: 0 30px;" aria-live="polite"></label>
+        <button id="nextBtn" onclick="nextPage()" aria-label="Next page">Next</button>
+    </div>
+    
+    <!-- Footer Section -->
+    <footer class="center-div">
+        <table class="centered-table">
+            <tr>
+                <td style="padding-top: 20px;"><small><small>Go Eagles!</small></small></td>
+            </tr>
+            <tr>
+                <td style="padding-bottom: 20px;"></td>
+            </tr>
+        </table>
+    </footer>
+    
+    <!-- Scripts -->
+    <script src="https://www.instagram.com/embed.js"></script>
+    <script src="contentcore.js"></script>
+</body>
+</html>

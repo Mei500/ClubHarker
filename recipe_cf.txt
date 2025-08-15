@@ -1,0 +1,89 @@
+# CLOUDFLARE STATIC SITE DEPLOYMENT GUIDE
+
+## Overview
+This guide explains how to set up a static website on Cloudflare with URL redirection from domain.com to domain.com/home.html.
+
+> **Note:** This setup does not support www.domain.com properly as it would cause infinite redirects
+> (e.g., home.html/home.html/home.html/home.html).
+
+## 1. Initial DNS Setup
+
+1. Navigate to the Cloudflare dashboard
+2. Click on **Websites** > **Add a Site**
+3. Enter your domain name and click **Add site**
+4. Select **Free** plan and click **Continue**
+5. On the "Review your DNS records" page:
+   - Click **Continue** (defaults will be pulled from Namecheap)
+   - Note: Cloudflare will add records and enable services later
+6. On the "Change your nameservers" page:
+   - Go to Namecheap website
+   - Navigate to your domain > Advanced DNS > Nameservers/CustomDNS
+   - Update the two nameserver fields with Cloudflare's nameservers
+   - Click the checkmark to save
+7. Return to Cloudflare page and click **Done, check nameservers**
+
+> **Note:** Cloudflare will email you when your site becomes active on their platform.
+
+## 2. Configure Cloudflare DNS Settings
+
+1. On the "Quick Start Guide" page:
+   - Click **Get started**
+   - Enable these settings: 
+     - Always Use HTTPS
+     - Auto HTTPS Rewrites
+     - Brotli compression
+   - Click **Finish**
+
+Alternatively, you can configure these settings directly:
+- Navigate to **SSL/TLS** > **Edge Certificates**
+- Configure the same settings mentioned above
+
+## 3. Prepare DNS for R2 Bucket
+
+1. Click on **DNS** > **Records**
+2. Delete each existing record in "DNS Management for your domain"
+
+## 4. Create and Connect R2 Bucket
+
+1. Click on the **CLOUDFLARE LOGO** (upper left)
+2. Navigate to **R2** > **Create a bucket**
+3. Enter a bucket name (e.g., "domain-bkt") and click **Create bucket**
+4. When the bucket page loads, click on **Settings**
+5. Under R2.dev subdomain, click **Allow Access**
+6. Under Custom Domains:
+   - Click **Connect Domain**
+   - Enter your domain.com
+   - Click **Continue** > **Connect domain**
+   - Wait for status to change from "Initializing" to "Active" (refresh the browser if needed)
+7. Click on **Objects** and upload your home.html file (or alternative landing page)
+8. Test your site by visiting https://domain.com/home.html in a browser
+
+## 5. Setup Domain Root Redirection
+
+1. Click on the **CLOUDFLARE LOGO** (upper left)
+2. Navigate to **Websites** > **your domain.com** > **Rules** > **Page Rules**
+3. Click **Create Page Rule**
+4. Configure the rule:
+   - URL: domain.com
+   - Pick a Setting: Forwarding URL
+   - Select status code: 302
+   - Enter destination URL: https://domain.com/home.html (or your preferred landing page)
+5. Click **Save and Deploy Page Rule**
+
+To test the redirection immediately:
+1. Navigate to **Caching** > **Configuration**
+2. Click **Purge Everything**
+3. Visit domain.com in your browser to verify redirection works
+
+## 6. Additional Configuration
+
+### Email Setup
+1. Navigate to **Websites** > **your domain.com** > **Email** > **Email Routing**
+2. Click **Add records and enable**
+3. Under **Routes**:
+   - For custom addresses: Click **Create address** > Enter custom address, action, and destination > Click **Save**
+   - For catch-all address: Click **Enable** > Leave Action as "Drop" (auto-saves)
+
+### Analytics
+Analytics are automatically configured by Cloudflare - no additional setup required.
+
